@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | BioNode Healthcare</title>
+  <meta name="description" content="Explore BioNode Healthcare's WHO-GMP pharmaceutical formulations, oncology injectables, antivirals, OTC, and medical devices." />
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              deep: '#0B3D91',
+              teal: '#00A6B8',
+              light: '#7ED6E0',
+              slate: '#6B7280',
+              white: '#F7FAFC',
+              dark: '#061F4D'
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(11, 61, 145, 0.08)',
+            'glow': '0 10px 30px -5px rgba(0, 166, 184, 0.35)',
+            'card': '0 12px 36px -8px rgba(11, 61, 145, 0.09)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --deep-blue: #0B3D91;
+      --teal: #00A6B8;
+      --light-teal: #7ED6E0;
+      --slate-gray: #6B7280;
+      --soft-white: #F7FAFC;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--soft-white);
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(126, 214, 224, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(0, 166, 184, 0.32) 0%, transparent 50%),
+        radial-gradient(circle at 75% 85%, rgba(11, 61, 145, 0.92) 0%, transparent 60%),
+        linear-gradient(135deg, #061D49 0%, #0B3D91 52%, #007E91 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .glass-dark {
+      background: rgba(11, 61, 145, 0.42);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(126, 214, 224, 0.28);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 7.5s ease-in-out 1.5s infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-link {
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0B3D91, #00A6B8);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .img-placeholder {
+      background: linear-gradient(135deg, #E6F4F7 0%, #DCE8FA 100%);
+      border: 2px dashed rgba(0, 166, 184, 0.45);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .img-placeholder:hover {
+      border-color: #0B3D91;
+      transform: translateY(-2px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0B3D91;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-teal selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-deep text-white text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-brand-light animate-ping"></span>
+        <span>WHO-GMP &amp; ISO 9001:2015 Certified Pharmaceutical Exports • Serving 45+ Countries</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-5 text-brand-light font-medium">
+        <a href="mailto:info@bionode.in" class="hover:text-white transition">info@bionode.in</a>
+        <span>|</span>
+        <a href="tel:+919871797282" class="hover:text-white transition">+91 98717 97282</a>
+        <button type="button" onclick="openRfqModal()" class="bg-brand-teal hover:bg-brand-light hover:text-brand-deep text-white px-3 py-0.5 rounded-full text-xs font-semibold transition whitespace-nowrap cursor-pointer">
+  Quick RFQ
+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER & SINGLE-LINE NAVIGATION (NO PARTNER BUTTON FOR FULL WIDTH) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Brand Logo SVG -->
+        <a href="index.html" class="flex items-center gap-3 text-left group flex-shrink-0 focus:outline-none">
+          <div class="w-10 h-10 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <defs>
+                <linearGradient id="nodeGrad1" x1="0" y1="0" x2="120" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0B3D91"/>
+                  <stop offset="55%" stop-color="#00A6B8"/>
+                  <stop offset="100%" stop-color="#7ED6E0"/>
+                </linearGradient>
+              </defs>
+              <path d="M35 28 L62 52 L92 32 M62 52 L42 82 M62 52 L88 78 M35 28 L22 58" stroke="url(#nodeGrad1)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="35" cy="28" r="14" fill="#0B3D91"/>
+              <circle cx="92" cy="32" r="15" fill="#00A6B8"/>
+              <circle cx="62" cy="52" r="16" fill="url(#nodeGrad1)"/>
+              <circle cx="22" cy="58" r="11" fill="#00A6B8"/>
+              <circle cx="42" cy="82" r="13" fill="#0B3D91"/>
+              <circle cx="88" cy="78" r="14" fill="#7ED6E0"/>
+            </svg>
+          </div>
+          <div class="whitespace-nowrap">
+            <div class="flex items-baseline gap-0.5">
+              <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight text-brand-deep">BioNode</span>
+              <span class="text-brand-teal font-bold text-xs align-top">&reg;</span>
+            </div>
+            <div class="font-heading text-[9.5px] font-bold tracking-[0.26em] text-brand-deep uppercase -mt-1">
+              HEALTHCARE
+            </div>
+            <div class="text-[8px] font-semibold tracking-[0.12em] text-brand-teal uppercase mt-0.5 hidden sm:block">
+              GLOBAL HEALTH. TRUSTED SUPPLY.
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop 8-Page Single-Line Navigation -->
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[12.5px] xl:text-[13px] font-semibold text-slate-700 flex-nowrap" id="desktopNav">
+          <a href="index.html" class="nav-link py-1 whitespace-nowrap hover:text-brand-deep">Home</a><a href="about-us.html" class="nav-link py-1 whitespace-nowrap hover:text-brand-deep">About Us</a><a href="products.html" class="nav-link active text-brand-deep py-1 whitespace-nowrap">Products</a><a href="global-markets.html" class="nav-link py-1 whitespace-nowrap hover:text-brand-deep">Global Markets</a><a href="quality-compliance.html" class="nav-link py-1 whitespace-nowrap hover:text-brand-deep">Quality &amp; Compliance</a><a href="why-partner-with-us.html" class="nav-link py-1 whitespace-nowrap hover:text-brand-deep">Why Partner With Us</a><a href="contact-us.html" class="nav-link py-1 whitespace-nowrap hover:text-brand-deep">Contact Us</a>
+        </nav>
+
+        <!-- Mobile / Tablet Hamburger -->
+        <div class="flex items-center lg:hidden">
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2.5 rounded-xl bg-brand-white border border-slate-200 text-brand-deep hover:bg-brand-teal hover:text-white transition">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Responsive Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 shadow-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <a href="index.html" class="text-left px-4 py-3 rounded-xl font-heading font-semibold text-sm text-slate-700 hover:bg-brand-white whitespace-nowrap">01. Home</a><a href="about-us.html" class="text-left px-4 py-3 rounded-xl font-heading font-semibold text-sm text-slate-700 hover:bg-brand-white whitespace-nowrap">02. About Us</a><a href="products.html" class="text-left px-4 py-3 rounded-xl font-heading font-bold text-sm bg-brand-deep text-white whitespace-nowrap">03. Products</a><a href="global-markets.html" class="text-left px-4 py-3 rounded-xl font-heading font-semibold text-sm text-slate-700 hover:bg-brand-white whitespace-nowrap">04. Global Markets</a><a href="quality-compliance.html" class="text-left px-4 py-3 rounded-xl font-heading font-semibold text-sm text-slate-700 hover:bg-brand-white whitespace-nowrap">05. Quality &amp; Compliance</a><a href="why-partner-with-us.html" class="text-left px-4 py-3 rounded-xl font-heading font-semibold text-sm text-slate-700 hover:bg-brand-white whitespace-nowrap">06. Why Partner With Us</a><a href="contact-us.html" class="text-left px-4 py-3 rounded-xl font-heading font-semibold text-sm text-slate-700 hover:bg-brand-white whitespace-nowrap">08. Contact Us</a>
+      </div>
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <a href="contact-us.html" class="block w-full py-3 rounded-xl bg-brand-teal text-white font-heading font-bold text-sm text-center">
+          Request Product Catalogue &amp; RFQ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-mesh text-white py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full glass-dark text-brand-light font-heading font-bold text-xs uppercase tracking-wider">
+              Export Product Catalogue
+            </span>
+            <h1 class="font-heading font-extrabold text-3xl sm:text-5xl leading-tight">
+              Pharmaceuticals, Specialty Care &amp; Healthcare Solutions
+            </h1>
+            <p class="text-slate-200 text-base leading-relaxed">
+              Explore our WHO-GMP certified export portfolio across General Formulations, Oncology, Antiretrovirals, Hepatology, Nutraceuticals, and Medical Devices.
+            </p>
+          </div>
+          <div>
+            <a href="contact-us.html?subject=Full%20350%2B%20Product%20Catalogue%20Request" class="inline-block px-6 py-3.5 rounded-2xl bg-brand-teal hover:bg-white hover:text-brand-deep text-white font-heading font-bold text-xs uppercase tracking-wider shadow-glow transition">
+              Request Full Catalogue (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-100 mb-10 space-y-4">
+        <div class="flex flex-col md:flex-row gap-4 justify-between">
+          <div class="relative flex-1">
+            <input type="text" id="productSearchInput" oninput="filterProducts()" placeholder="Search by generic name, strength, dosage form (e.g., Paracetamol, Oncology, Tablet)..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-brand-white border border-slate-200 text-sm focus:outline-none focus:border-brand-teal" />
+            <svg class="w-5 h-5 text-brand-slate absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-brand-slate font-semibold px-2">
+            <span>Showing <strong id="productCount" class="text-brand-deep">12</strong> featured export formulations</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="productCategoryTabs">
+          <button onclick="setProductCategory('All')" data-cat="All" class="prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-deep text-white transition">All Categories</button>
+          <button onclick="setProductCategory('General Formulations')" data-cat="General Formulations" class="prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-white text-brand-deep hover:bg-brand-teal/15 transition">General Formulations</button>
+          <button onclick="setProductCategory('Oncology & Critical Care')" data-cat="Oncology & Critical Care" class="prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-white text-brand-deep hover:bg-brand-teal/15 transition">Oncology &amp; Critical Care</button>
+          <button onclick="setProductCategory('Antivirals & Hepatology')" data-cat="Antivirals & Hepatology" class="prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-white text-brand-deep hover:bg-brand-teal/15 transition">Antivirals &amp; Hepatology</button>
+          <button onclick="setProductCategory('Nutraceuticals & OTC')" data-cat="Nutraceuticals & OTC" class="prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-white text-brand-deep hover:bg-brand-teal/15 transition">Nutraceuticals &amp; OTC</button>
+          <button onclick="setProductCategory('Medical Devices')" data-cat="Medical Devices" class="prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-white text-brand-deep hover:bg-brand-teal/15 transition">Medical Devices</button>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <div class="py-16 bg-white border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-brand-teal font-heading font-bold text-xs uppercase tracking-wider">Therapeutic Segments</span>
+          <h2 class="font-heading font-extrabold text-3xl text-brand-deep mt-2">Specialized Divisions for High-Demand Markets</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-3xl bg-brand-white border border-slate-200/70">
+            <div class="font-heading font-bold text-lg text-brand-deep mb-2">01. Anti-Infectives &amp; Antibiotics</div>
+            <p class="text-xs text-brand-slate leading-relaxed">Broad-spectrum Cephalosporins, Carbapenems, Macrolides, and Fluoroquinolones in oral and sterile dry-powder injectable presentations.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-brand-white border border-slate-200/70">
+            <div class="font-heading font-bold text-lg text-brand-deep mb-2">02. Oncology &amp; Hematology</div>
+            <p class="text-xs text-brand-slate leading-relaxed">High-potency oral kinase inhibitors and lyophilized cytotoxic injectables manufactured in dedicated containment suites.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-brand-white border border-slate-200/70">
+            <div class="font-heading font-bold text-lg text-brand-deep mb-2">03. Cardiology &amp; Diabetology</div>
+            <p class="text-xs text-brand-slate leading-relaxed">Antihypertensives, statins, antiplatelets, and modern oral antidiabetic combinations for chronic disease management.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-brand-white border border-slate-200/70">
+            <div class="font-heading font-bold text-lg text-brand-deep mb-2">04. Hepatology &amp; Antiretrovirals</div>
+            <p class="text-xs text-brand-slate leading-relaxed">WHO-aligned Hepatitis B/C direct-acting antivirals and first/second-line HIV regimens for institutional and tender supply.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-brand-white border border-slate-200/70">
+            <div class="font-heading font-bold text-lg text-brand-deep mb-2">05. Gastroenterology &amp; Pain Care</div>
+            <p class="text-xs text-brand-slate leading-relaxed">Proton pump inhibitors (enteric-coated pellets), antispasmodics, analgesics, and antipyretics including Paracetamol IP/BP.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-brand-white border border-slate-200/70">
+            <div class="font-heading font-bold text-lg text-brand-deep mb-2">06. Clinical Nutrition &amp; Wellness</div>
+            <p class="text-xs text-brand-slate leading-relaxed">Immunity boosters, prenatal supplements, pediatric drops, and protein formulations tailored for retail pharmacy chains.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-brand-deep to-[#082B69] rounded-3xl p-8 sm:p-12 text-white grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="px-3.5 py-1 rounded-full bg-white/15 text-brand-light font-heading font-bold text-xs uppercase tracking-wider">
+            Customisation &amp; OEM Export
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl">
+            Private Label &amp; Multilingual Export Packaging
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Launch your own brand in your domestic market. BioNode Healthcare provides complete artwork design, multilingual carton printing (English, French, Spanish, Arabic, Russian, Portuguese), and climatic Zone IVb barrier packaging.
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm pt-2">
+            <li class="flex items-center gap-2"><span class="text-brand-light font-bold">&#10003;</span> 10x10 Alu-Alu &amp; PVC/PVDC Blister Packs</li>
+            <li class="flex items-center gap-2"><span class="text-brand-light font-bold">&#10003;</span> Tamper-Evident Holograms &amp; Serialization</li>
+            <li class="flex items-center gap-2"><span class="text-brand-light font-bold">&#10003;</span> Custom Brand Name &amp; Carton Design</li>
+            <li class="flex items-center gap-2"><span class="text-brand-light font-bold">&#10003;</span> Flexible Batch Sizes for Market Entry</li>
+          </ul>
+          <div class="pt-3">
+            <a href="contact-us.html?subject=Private%20Label%20%2F%20OEM%20Manufacturing%20Enquiry" class="inline-block px-7 py-3.5 rounded-2xl bg-brand-teal hover:bg-white hover:text-brand-deep text-white font-heading font-bold text-sm transition">
+              Inquire About Private Labeling
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl h-64 flex flex-col items-center justify-center text-center bg-white/10 border-brand-light/40">
+            <img class="rounded-2xl" src="assets/paracetmol.png" alt="Paracetmol" srcset="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const PRODUCTS_DATA = [
+      {
+        id: "paracetamol-500mg",
+        name: "Paracetamol Tablets IP 500 mg",
+        category: "General Formulations",
+        dosage: "Oral Solid Tablet",
+        pack: "10 x 10 Tablets (Alu-PVC Blister)",
+        standard: "IP / BP / USP • For Export Only",
+        desc: "Analgesic & antipyretic formulation manufactured under strict WHO-GMP controls with export-grade moisture barrier packaging."
+      },
+      {
+        id: "amoxicillin-clavulanate-625mg",
+        name: "Amoxicillin & Clavulanate Potassium 625 mg",
+        category: "General Formulations",
+        dosage: "Film-Coated Tablet",
+        pack: "10 x 6 Tablets (Alu-Alu Strip)",
+        standard: "BP / USP • CTD Ready",
+        desc: "Broad-spectrum beta-lactamase inhibitor antibiotic formulated in dedicated containment blocks."
+      },
+      {
+        id: "bortezomib-injection-3-5mg",
+        name: "Bortezomib for Injection 3.5 mg",
+        category: "Oncology & Critical Care",
+        dosage: "Lyophilized Powder Vial",
+        pack: "Single-Dose Glass Vial + Carton",
+        standard: "USP • Isolator Filled",
+        desc: "Proteasome inhibitor sterile lyophilized oncology injectable for multiple myeloma treatment protocols."
+      },
+      {
+        id: "paclitaxel-injection-100mg",
+        name: "Paclitaxel Injection USP 100 mg / 16.7 ml",
+        category: "Oncology & Critical Care",
+        dosage: "Sterile Concentrate Vial",
+        pack: "1 Vial per Box (2°C–8°C Cold Chain)",
+        standard: "USP • Zone IVb Stable",
+        desc: "Cytotoxic antineoplastic injectable with validated cold-chain shipping and full analytical COA."
+      },
+      {
+        id: "tenofovir-300mg",
+        name: "Tenofovir Disoproxil Fumarate 300 mg",
+        category: "Antivirals & Hepatology",
+        dosage: "Film-Coated Tablet",
+        pack: "30 Tablets HDPE Bottle",
+        standard: "IP / USP • WHO Pre-Aligned",
+        desc: "Nucleotide reverse transcriptase inhibitor for chronic Hepatitis B and HIV-1 combination therapy."
+      },
+      {
+        id: "sofosbuvir-velpatasvir",
+        name: "Sofosbuvir 400 mg + Velpatasvir 100 mg",
+        category: "Antivirals & Hepatology",
+        dosage: "Film-Coated Tablet",
+        pack: "28 Tablets Induction-Sealed Bottle",
+        standard: "WHO-GMP • ACTD Dossier",
+        desc: "Pan-genotypic direct-acting antiviral combination for chronic Hepatitis C eradication."
+      },
+      {
+        id: "meropenem-1g",
+        name: "Meropenem for Injection USP 1 g",
+        category: "Oncology & Critical Care",
+        dosage: "Sterile Dry Powder Vial",
+        pack: "Single Vial + WFI Option",
+        standard: "USP • ICU Critical Care",
+        desc: "Ultra-broad-spectrum carbapenem antibiotic for severe hospital-acquired infections."
+      },
+      {
+        id: "pantoprazole-40mg",
+        name: "Pantoprazole Gastro-Resistant Tablets 40 mg",
+        category: "General Formulations",
+        dosage: "Enteric-Coated Tablet",
+        pack: "10 x 10 Tablets (Alu-Alu)",
+        standard: "BP / USP",
+        desc: "Acid-resistant proton pump inhibitor engineered for optimal duodenal release and bioavailability."
+      },
+      {
+        id: "vitamin-c-zinc-effervescent",
+        name: "Vitamin C + Zinc Effervescent Tablets",
+        category: "Nutraceuticals & OTC",
+        dosage: "Effervescent Tube",
+        pack: "20 Tablets Moisture-Lock Tube",
+        standard: "FSSAI / ISO 22000",
+        desc: "Fast-dissolving citrus immunity booster tailored for retail pharmacy chains and private-label export."
+      },
+      {
+        id: "omega3-coq10-softgels",
+        name: "Omega-3 + CoQ10 Cardio Softgels",
+        category: "Nutraceuticals & OTC",
+        dosage: "Soft Gelatin Capsule",
+        pack: "3 x 10 Blister Pack",
+        standard: "USP Grade Oils",
+        desc: "High-potency EPA/DHA cardiovascular and cellular energy support supplement."
+      },
+      {
+        id: "sterile-iv-cannula",
+        name: "Sterile IV Cannula with Injection Port",
+        category: "Medical Devices",
+        dosage: "Single-Use Medical Device (18G–24G)",
+        pack: "50 Units Sterile Box",
+        standard: "ISO 13485 • CE Marked",
+        desc: "Biocompatible FEP/PTFE catheter with ultra-sharp Japanese triple-facet needle and color-coded wings."
+      },
+      {
+        id: "dengue-rapid-test-kit",
+        name: "Dengue NS1 & IgG/IgM Rapid Test Kit",
+        category: "Medical Devices",
+        dosage: "In-Vitro Diagnostic Cassette",
+        pack: "25 Tests / Kit",
+        standard: "ISO 13485 • High Sensitivity",
+        desc: "Point-of-care lateral flow immunoassay delivering 15-minute diagnostic accuracy for tropical clinics."
+      }
+    ];
+
+    let activeProductCategory = 'All';
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const query = (document.getElementById('productSearchInput')?.value || '').toLowerCase();
+      if (!grid) return;
+
+      const filtered = PRODUCTS_DATA.filter(p => {
+        const matchesCat = activeProductCategory === 'All' || p.category === activeProductCategory;
+        const matchesQuery =
+          p.name.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.dosage.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      document.getElementById('productCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
+            <h4 class="font-heading font-bold text-lg text-brand-deep">No matching formulations found</h4>
+            <p class="text-xs text-brand-slate mt-1">We manufacture 350+ molecules. Contact our export desk for custom molecule sourcing.</p>
+            <a href="contact-us.html?subject=Custom%20Molecule%20Sourcing" class="inline-block mt-4 px-5 py-2.5 rounded-xl bg-brand-teal text-white font-heading font-bold text-xs">Request Custom Molecule</a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(prod => `
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+          <div>
+            <a href="product-detail.html?id=${prod.id}" class="block img-placeholder h-36 rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center">
+              <span class="font-heading font-bold text-[11px] text-brand-deep">PRODUCT PACK PLACEHOLDER</span>
+              <span class="text-[10px] text-brand-slate mt-0.5">${prod.dosage}</span>
+            </a>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-teal/10 text-brand-teal font-heading font-bold text-[10px] uppercase">${prod.category}</span>
+              <span class="text-[10px] font-semibold text-brand-slate">${prod.standard}</span>
+            </div>
+            <a href="product-detail.html?id=${prod.id}" class="hover:text-brand-teal transition">
+              <h3 class="font-heading font-bold text-base text-brand-deep leading-snug">${prod.name}</h3>
+            </a>
+            <p class="text-xs text-brand-slate mt-2 leading-relaxed">${prod.desc}</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] font-medium text-brand-deep">
+              <span class="text-brand-slate">Pack Size:</span> ${prod.pack}
+            </div>
+          </div>
+          <div class="mt-5 flex gap-2">
+            <a href="product-detail.html?id=${prod.id}" class="flex-1 text-center py-2.5 rounded-xl bg-brand-white hover:bg-brand-teal/15 text-brand-deep font-heading font-bold text-xs border border-slate-200 transition">
+              View Details
+            </a>
+            <a href="contact-us.html?product=${encodeURIComponent(prod.name)}" class="flex-1 text-center py-2.5 rounded-xl bg-brand-deep hover:bg-brand-teal text-white font-heading font-bold text-xs transition">
+              Enquire Now
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setProductCategory(cat) {
+      activeProductCategory = cat;
+      document.querySelectorAll('.prod-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-deep text-white transition';
+        } else {
+          btn.className = 'prod-cat-btn px-4 py-2 rounded-full font-heading font-bold text-xs bg-brand-white text-brand-deep hover:bg-brand-teal/15 transition';
+        }
+      });
+      renderProducts();
+    }
+
+    function filterProducts() {
+      renderProducts();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderProducts);
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#05183B] text-white pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10">
+              <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <path d="M35 28 L62 52 L92 32 M62 52 L42 82 M62 52 L88 78 M35 28 L22 58" stroke="#7ED6E0" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="35" cy="28" r="14" fill="#00A6B8"/>
+                <circle cx="92" cy="32" r="15" fill="#7ED6E0"/>
+                <circle cx="62" cy="52" r="16" fill="#FFFFFF"/>
+                <circle cx="22" cy="58" r="11" fill="#00A6B8"/>
+                <circle cx="42" cy="82" r="13" fill="#7ED6E0"/>
+                <circle cx="88" cy="78" r="14" fill="#00A6B8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-heading font-extrabold text-2xl tracking-tight text-white">BioNode<span class="text-brand-light text-xs align-top">&reg;</span></div>
+              <div class="font-heading text-[10px] font-bold tracking-[0.25em] text-brand-light uppercase -mt-1">HEALTHCARE</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-sm">
+            BioNode Healthcare is an Indian pharmaceutical export company built on the principles of trust, quality, and integrity—connecting global markets with high-quality medicines.
+          </p>
+          <div class="text-xs font-heading font-bold tracking-wider text-brand-light uppercase">
+            GLOBAL HEALTH. TRUSTED SUPPLY.
+          </div>
+        </div>
+
+        <!-- Quick Pages (1-4) -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-brand-light">Company</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="about-us.html" class="hover:text-white transition">About Us</a></li>
+            <li><a href="products.html" class="hover:text-white transition">Products</a></li>
+            <li><a href="global-markets.html" class="hover:text-white transition">Global Markets</a></li>
+          </ul>
+        </div>
+
+        <!-- Quick Pages (5-8) -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-brand-light">Compliance &amp; Connect</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><a href="quality-compliance.html" class="hover:text-white transition">Quality &amp; Compliance</a></li>
+            <li><a href="why-partner-with-us.html" class="hover:text-white transition">Why Partner With Us</a></li>
+            
+            <li><a href="contact-us.html" class="hover:text-white transition">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-brand-light">Global Export Desk</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li>Phone: <a href="tel:+919871797282" class="text-white hover:text-brand-light">+91 98717 97282</a></li>
+            <li>Email: <a href="mailto:info@bionode.in" class="text-white hover:text-brand-light">info@bionode.in</a></li>
+            <li>Web: <span class="text-white">www.bionode.in</span></li>
+          </ul>
+          <a href="contact-us.html" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-brand-teal hover:bg-white hover:text-brand-deep text-white font-heading font-bold text-xs transition">
+            Request Export Quote
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>&copy; 2026 BioNode Healthcare. All Rights Reserved. For Export &amp; Registered Healthcare Professionals Only.</div>
+        <div class="flex items-center gap-4">
+          <span>WHO-GMP Compliant</span>
+          <span>&bull;</span>
+          <span>ISO 9001:2015</span>
+          <span>&bull;</span>
+          <span>CTD / ACTD Ready</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-brand-deep text-white px-5 py-4 rounded-2xl shadow-2xl border border-brand-light/30 flex items-start gap-3">
+    <div class="w-6 h-6 rounded-full bg-brand-teal text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">&#10003;</div>
+    <div>
+      <div id="toastTitle" class="font-heading font-bold text-sm">Request Received</div>
+      <div id="toastMessage" class="text-xs text-slate-200 mt-0.5">Our export desk will respond shortly.</div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    function showToast(title, message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', initReveal);
+  </script>
+<!-- QUICK RFQ POP-UP MODAL -->
+<div id="rfqModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-200" onclick="closeRfqModalOnBackdrop(event)">
+  <div class="relative w-full max-w-[540px] bg-white rounded-[28px] p-7 sm:p-9 shadow-2xl border border-slate-100 animate-[fadeIn_0.2s_ease-out]">
+    
+    <!-- Close Button -->
+    <button type="button" onclick="closeRfqModal()" aria-label="Close modal" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-brand-deep flex items-center justify-center transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <!-- Badge -->
+    <div class="inline-block px-3.5 py-1 rounded-full bg-[#E0F7FA] text-brand-teal font-heading font-bold text-[11px] uppercase tracking-wider mb-3">
+      INSTANT EXPORT DESK
+    </div>
+
+    <!-- Title & Subtitle -->
+    <h2 class="font-heading font-extrabold text-2xl sm:text-[26px] text-brand-deep tracking-tight">
+      General Export Enquiry
+    </h2>
+    <p class="text-brand-slate text-xs sm:text-sm mt-1.5 leading-relaxed">
+      Complete your details below and our export specialist will send FOB/CIF pricing and COA within 24 hours.
+    </p>
+
+    <!-- Form (Hook your API/submission logic to #quickRfqForm) -->
+    <form id="quickRfqForm" class="mt-6 space-y-3.5">
+      <!-- Subject Pill -->
+      <div>
+        <input
+          type="text"
+          name="subject"
+          value="Subject: General Export Enquiry"
+          readonly
+          class="w-full px-4 py-3 rounded-xl bg-brand-white border border-slate-200/90 text-xs sm:text-sm font-semibold text-brand-deep focus:outline-none cursor-default"
+        />
+      </div>
+
+      <!-- Row 1: Your Name & Company Name -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name *"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-brand-white border border-slate-200/90 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 focus:outline-none transition"
+        />
+        <input
+          type="text"
+          name="company"
+          placeholder="Company Name *"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-brand-white border border-slate-200/90 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 focus:outline-none transition"
+        />
+      </div>
+
+      <!-- Row 2: Work Email & Country -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <input
+          type="email"
+          name="email"
+          placeholder="Work Email *"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-brand-white border border-slate-200/90 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 focus:outline-none transition"
+        />
+        <input
+          type="text"
+          name="country"
+          placeholder="Country *"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-brand-white border border-slate-200/90 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 focus:outline-none transition"
+        />
+      </div>
+
+      <!-- Notes / Volume Textarea -->
+      <div>
+        <textarea
+          name="notes"
+          rows="3"
+          placeholder="Estimated order volume, pack preference (e.g. 10×10), or regulatory notes..."
+          class="w-full px-4 py-3 rounded-xl bg-brand-white border border-slate-200/90 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 focus:outline-none transition resize-y"
+        ></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="pt-1">
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-deep to-brand-teal hover:opacity-95 text-white font-heading font-bold text-sm shadow-glow transition cursor-pointer"
+        >
+          Submit Request
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  function openRfqModal() {
+  const modal = document.getElementById('rfqModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeRfqModal() {
+  const modal = document.getElementById('rfqModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function closeRfqModalOnBackdrop(event) {
+  if (event.target.id === 'rfqModal') {
+    closeRfqModal();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeRfqModal();
+});
+</script>
+</body>
+</html>

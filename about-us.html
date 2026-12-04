@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | BioNode Healthcare</title>
+    <link rel="shortcut icon" href="assets/fav-logo.png" />
   <meta name="description" content="Learn about BioNode Healthcare's mission, vision, values, and WHO-GMP manufacturing excellence in India." />
 
   <!-- Google Fonts: Montserrat & Inter -->
@@ -13,150 +14,9 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              deep: '#0B3D91',
-              teal: '#00A6B8',
-              light: '#7ED6E0',
-              slate: '#6B7280',
-              white: '#F7FAFC',
-              dark: '#061F4D'
-            }
-          },
-          fontFamily: {
-            heading: ['Montserrat', 'sans-serif'],
-            sans: ['Inter', 'sans-serif']
-          },
-          boxShadow: {
-            'glass': '0 8px 32px 0 rgba(11, 61, 145, 0.08)',
-            'glow': '0 10px 30px -5px rgba(0, 166, 184, 0.35)',
-            'card': '0 12px 36px -8px rgba(11, 61, 145, 0.09)'
-          }
-        }
-      }
-    };
-  </script>
+  <script src="js/tailwind.js"></script>
 
-  <style>
-    :root {
-      --deep-blue: #0B3D91;
-      --teal: #00A6B8;
-      --light-teal: #7ED6E0;
-      --slate-gray: #6B7280;
-      --soft-white: #F7FAFC;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--soft-white);
-      color: #1E293B;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4, h5, h6, .font-heading {
-      font-family: 'Montserrat', sans-serif;
-    }
-
-    .hero-mesh {
-      background:
-        radial-gradient(circle at 12% 20%, rgba(126, 214, 224, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 88% 15%, rgba(0, 166, 184, 0.32) 0%, transparent 50%),
-        radial-gradient(circle at 75% 85%, rgba(11, 61, 145, 0.92) 0%, transparent 60%),
-        linear-gradient(135deg, #061D49 0%, #0B3D91 52%, #007E91 100%);
-    }
-
-    .glass-card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-    }
-
-    .glass-dark {
-      background: rgba(11, 61, 145, 0.42);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(126, 214, 224, 0.28);
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-14px) rotate(2deg); }
-    }
-
-    .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-
-    .animate-float-delayed {
-      animation: floatSlow 7.5s ease-in-out 1.5s infinite;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .nav-link {
-      position: relative;
-      white-space: nowrap;
-      transition: color 0.25s ease;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 0%;
-      height: 2.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0B3D91, #00A6B8);
-      transition: width 0.3s ease;
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%;
-    }
-
-    .img-placeholder {
-      background: linear-gradient(135deg, #E6F4F7 0%, #DCE8FA 100%);
-      border: 2px dashed rgba(0, 166, 184, 0.45);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .img-placeholder:hover {
-      border-color: #0B3D91;
-      transform: translateY(-2px);
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F7FAFC;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #0B3D91;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="antialiased selection:bg-brand-teal selection:text-white">
 
@@ -184,36 +44,7 @@
       <div class="flex items-center justify-between h-20 gap-4">
         <!-- Brand Logo SVG -->
         <a href="index.html" class="flex items-center gap-3 text-left group flex-shrink-0 focus:outline-none">
-          <div class="w-10 h-10 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-              <defs>
-                <linearGradient id="nodeGrad1" x1="0" y1="0" x2="120" y2="110" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#0B3D91"/>
-                  <stop offset="55%" stop-color="#00A6B8"/>
-                  <stop offset="100%" stop-color="#7ED6E0"/>
-                </linearGradient>
-              </defs>
-              <path d="M35 28 L62 52 L92 32 M62 52 L42 82 M62 52 L88 78 M35 28 L22 58" stroke="url(#nodeGrad1)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="35" cy="28" r="14" fill="#0B3D91"/>
-              <circle cx="92" cy="32" r="15" fill="#00A6B8"/>
-              <circle cx="62" cy="52" r="16" fill="url(#nodeGrad1)"/>
-              <circle cx="22" cy="58" r="11" fill="#00A6B8"/>
-              <circle cx="42" cy="82" r="13" fill="#0B3D91"/>
-              <circle cx="88" cy="78" r="14" fill="#7ED6E0"/>
-            </svg>
-          </div>
-          <div class="whitespace-nowrap">
-            <div class="flex items-baseline gap-0.5">
-              <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight text-brand-deep">BioNode</span>
-              <span class="text-brand-teal font-bold text-xs align-top">&reg;</span>
-            </div>
-            <div class="font-heading text-[9.5px] font-bold tracking-[0.26em] text-brand-deep uppercase -mt-1">
-              HEALTHCARE
-            </div>
-            <div class="text-[8px] font-semibold tracking-[0.12em] text-brand-teal uppercase mt-0.5 hidden sm:block">
-              GLOBAL HEALTH. TRUSTED SUPPLY.
-            </div>
-          </div>
+          <img src="assets/logo.png" alt="BioNode Logo" width="224"  />
         </a>
 
         <!-- Desktop 8-Page Single-Line Navigation -->
@@ -316,7 +147,7 @@
               Building Healthier Communities Globally
             </h3>
             <p class="text-white/95 text-base leading-relaxed">
-              "To be a globally recognised healthcare export brand, enhancing health outcomes and building healthier communities worldwide."
+              "To be a globally recognized healthcare export brand, enhancing health outcomes and building healthier communities worldwide."
             </p>
           </div>
         </div>
@@ -410,25 +241,21 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-[#05183B] text-white pt-16 pb-10 border-t border-white/10">
+  <footer class="bg-[#021221] text-white pt-16 pb-10 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <!-- Brand Column -->
         <div class="lg:col-span-4 space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10">
-              <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                <path d="M35 28 L62 52 L92 32 M62 52 L42 82 M62 52 L88 78 M35 28 L22 58" stroke="#7ED6E0" stroke-width="11" stroke-linecap="round"/>
-                <circle cx="35" cy="28" r="14" fill="#00A6B8"/>
-                <circle cx="92" cy="32" r="15" fill="#7ED6E0"/>
-                <circle cx="62" cy="52" r="16" fill="#FFFFFF"/>
-                <circle cx="22" cy="58" r="11" fill="#00A6B8"/>
-                <circle cx="42" cy="82" r="13" fill="#7ED6E0"/>
-                <circle cx="88" cy="78" r="14" fill="#00A6B8"/>
-              </svg>
+              <img
+                  src="assets/fav-logo.png"
+                  alt="BioNode Logo"
+                  class="w-full h-full object-contain"
+                />
             </div>
             <div>
-              <div class="font-heading font-extrabold text-2xl tracking-tight text-white">BioNode<span class="text-brand-light text-xs align-top">&reg;</span></div>
+              <div class="font-heading font-extrabold text-2xl tracking-tight text-white">BioNode</div>
               <div class="font-heading text-[10px] font-bold tracking-[0.25em] text-brand-light uppercase -mt-1">HEALTHCARE</div>
             </div>
           </div>
@@ -543,7 +370,7 @@
     </button>
 
     <!-- Badge -->
-    <div class="inline-block px-3.5 py-1 rounded-full bg-[#E0F7FA] text-brand-teal font-heading font-bold text-[11px] uppercase tracking-wider mb-3">
+    <div class="inline-block px-3.5 py-1 rounded-full bg-[#E2F5F4] text-brand-teal font-heading font-bold text-[11px] uppercase tracking-wider mb-3">
       INSTANT EXPORT DESK
     </div>
 

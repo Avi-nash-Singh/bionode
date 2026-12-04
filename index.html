@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BioNode Healthcare | Global Health. Trusted Supply.</title>
+    <link rel="shortcut icon" href="assets/fav-logo.png" />
     <meta
       name="description"
       content="BioNode Healthcare is an Indian pharmaceutical export company delivering WHO-GMP certified medicines worldwide."
@@ -19,33 +20,8 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                deep: "#0B3D91",
-                teal: "#00A6B8",
-                light: "#7ED6E0",
-                slate: "#6B7280",
-                white: "#F7FAFC",
-                dark: "#061F4D",
-              },
-            },
-            fontFamily: {
-              heading: ["Montserrat", "sans-serif"],
-              sans: ["Inter", "sans-serif"],
-            },
-            boxShadow: {
-              glass: "0 8px 32px 0 rgba(11, 61, 145, 0.08)",
-              glow: "0 10px 30px -5px rgba(0, 166, 184, 0.35)",
-              card: "0 12px 36px -8px rgba(11, 61, 145, 0.09)",
-            },
-          },
-        },
-      };
-    </script>
+    <script src="js/tailwind.js"></script>
+
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="antialiased selection:bg-brand-teal selection:text-white">
@@ -97,7 +73,7 @@
             href="index.html"
             class="flex items-center gap-3 text-left group flex-shrink-0 focus:outline-none"
           >
-            <div
+            <!-- <div
               class="w-10 h-10 flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
             >
               <svg
@@ -141,9 +117,7 @@
                   class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight text-brand-deep"
                   >BioNode</span
                 >
-                <span class="text-brand-teal font-bold text-xs align-top"
-                  >&reg;</span
-                >
+                
               </div>
               <div
                 class="font-heading text-[9.5px] font-bold tracking-[0.26em] text-brand-deep uppercase -mt-1"
@@ -155,7 +129,8 @@
               >
                 GLOBAL HEALTH. TRUSTED SUPPLY.
               </div>
-            </div>
+            </div> -->
+            <img src="assets/logo.png" alt="BioNode Logo" width="224"  />
           </a>
 
           <!-- Desktop 8-Page Single-Line Navigation -->
@@ -869,7 +844,7 @@
 
           <div class="lg:col-span-7">
             <div
-              class="bg-gradient-to-br from-brand-deep to-[#07265E] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"
+              class="bg-gradient-to-br from-brand-deep to-[#03192E] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"
             >
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -958,7 +933,7 @@
       <!-- Section 1.6: CTA Banner -->
       <div class="pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
         <div
-          class="rounded-3xl bg-gradient-to-r from-brand-deep via-[#0A4D9E] to-brand-teal p-8 sm:p-12 lg:p-14 text-white shadow-2xl relative overflow-hidden"
+          class="rounded-3xl bg-gradient-to-r from-brand-deep via-[#064366] to-brand-teal p-8 sm:p-12 lg:p-14 text-white shadow-2xl relative overflow-hidden"
         >
           <div
             class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10"
@@ -1099,7 +1074,7 @@
 
     <!-- FOOTER -->
     <footer
-      class="bg-[#05183B] text-white pt-16 pb-10 border-t border-white/10"
+      class="bg-[#021221] text-white pt-16 pb-10 border-t border-white/10"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
@@ -1109,7 +1084,7 @@
           <div class="lg:col-span-4 space-y-4">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10">
-                <svg
+                <!-- <svg
                   viewBox="0 0 120 110"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1127,15 +1102,18 @@
                   <circle cx="22" cy="58" r="11" fill="#00A6B8" />
                   <circle cx="42" cy="82" r="13" fill="#7ED6E0" />
                   <circle cx="88" cy="78" r="14" fill="#00A6B8" />
-                </svg>
+                </svg> -->
+                <img
+                  src="assets/fav-logo.png"
+                  alt="BioNode Logo"
+                  class="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <div
                   class="font-heading font-extrabold text-2xl tracking-tight text-white"
                 >
-                  BioNode<span class="text-brand-light text-xs align-top"
-                    >&reg;</span
-                  >
+                  BioNode
                 </div>
                 <div
                   class="font-heading text-[10px] font-bold tracking-[0.25em] text-brand-light uppercase -mt-1"
@@ -1364,7 +1342,7 @@
 
         <!-- Badge -->
         <div
-          class="inline-block px-3.5 py-1 rounded-full bg-[#E0F7FA] text-brand-teal font-heading font-bold text-[11px] uppercase tracking-wider mb-3"
+          class="inline-block px-3.5 py-1 rounded-full bg-[#E2F5F4] text-brand-teal font-heading font-bold text-[11px] uppercase tracking-wider mb-3"
         >
           INSTANT EXPORT DESK
         </div>
